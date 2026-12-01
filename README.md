@@ -63,9 +63,9 @@ The `full` bundle contains every `active` module. Named bundles are available fo
 | `lua-resty-core` | [`openresty/lua-resty-core`](https://github.com/openresty/lua-resty-core) | `0.1.34rc3` | `LUA` | `archive` | `active` | `lua-resty-core-0.1.34rc3` | - | `BSD-2-Clause` |
 | `lua-resty-lrucache` | [`openresty/lua-resty-lrucache`](https://github.com/openresty/lua-resty-lrucache) | `0.15` | `LUA` | `archive` | `active` | `lua-resty-lrucache-0.15` | - | `BSD-2-Clause` |
 | `luajit2` | [`openresty/luajit2`](https://github.com/openresty/luajit2) | `2.1-20261117` | `LUA` | `archive` | `active` | `luajit2-2.1-20261117` | - | `MIT` |
-| `modsecurity` | [`SpiderLabs/ModSecurity`](https://github.com/SpiderLabs/ModSecurity) | `475aece` | `MODSEC` | `git` | `active` | `ModSecurity` | - | `Apache-2.0` |
-| `modsecurity-nginx` | [`SpiderLabs/ModSecurity-nginx`](https://github.com/SpiderLabs/ModSecurity-nginx) | `30a4747` | `MODSEC` | `git` | `active` | `ModSecurity-nginx` | `modsecurity` | `Apache-2.0` |
-| `ngx-devel-kit` | [`simplresty/ngx_devel_kit`](https://github.com/simplresty/ngx_devel_kit) | `0.3.4` | `LUA` | `archive` | `active` | `ngx_devel_kit-0.3.4` | - | `BSD-2-Clause` |
+| `modsecurity` | [`owasp-modsecurity/ModSecurity`](https://github.com/owasp-modsecurity/ModSecurity) | `475aece` | `MODSEC` | `git` | `active` | `ModSecurity` | - | `Apache-2.0` |
+| `modsecurity-nginx` | [`owasp-modsecurity/ModSecurity-nginx`](https://github.com/owasp-modsecurity/ModSecurity-nginx) | `30a4747` | `MODSEC` | `git` | `active` | `ModSecurity-nginx` | `modsecurity` | `Apache-2.0` |
+| `ngx-devel-kit` | [`vision5/ngx_devel_kit`](https://github.com/vision5/ngx_devel_kit) | `0.3.4` | `LUA` | `archive` | `active` | `ngx_devel_kit-0.3.4` | - | `BSD-2-Clause` |
 | `openssl` | [`openssl/openssl`](https://github.com/openssl/openssl) | `3.5.9` | `OPENSSL` | `archive` | `active` | `openssl-3.5.9` | - | `Apache-2.0` |
 | `pagespeed` | [`pagespeed/ngx_pagespeed`](https://github.com/pagespeed/ngx_pagespeed) | `1.13.35.2` | `PAGESPEED` | `zip` | `legacy` | `incubator-pagespeed-ngx-1.13.35.2-stable` | - | `Apache-2.0` |
 | `quiche` | [`cloudflare/quiche`](https://github.com/cloudflare/quiche) | `d448b6b` | `HTTP3` | `git` | `active` | `quiche` | - | `BSD-2-Clause` |

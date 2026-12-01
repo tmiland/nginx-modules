@@ -81,7 +81,7 @@ SKIPPED=0
 OK=0
 
 check_git() {
-  local id=$1 url=$2 ref=$3 version=$4 tags direct peeled tag_sha
+  local id=$1 url=$2 ref=$3 version=$4 repo=${5:-} tags direct peeled tag_sha
 
   if ! tags=$(timeout 90s git ls-remote --tags --heads "$url" 2>/dev/null); then
     printf 'WARN   %-22s git ls-remote failed\n' "$id"
@@ -91,6 +91,14 @@ check_git() {
 
   if ! awk -v pin="$ref" '$1 == pin { found = 1 } END { exit(found ? 0 : 1) }' \
     <<< "$tags"; then
+    # A commit pin is not necessarily a branch or tag tip. Ask the API
+    # whether the commit still exists before reporting drift.
+    if [[ $version =~ ^[0-9a-f]{7,40}$ && -n $repo ]] &&
+      api_get "https://api.github.com/repos/$repo/commits/$ref"; then
+      printf 'OK     %-22s pin %s present (commit)\n' "$id" "${ref:0:12}"
+      OK=$((OK + 1))
+      return
+    fi
     printf 'DRIFT  %-22s pinned ref %s not found upstream\n' "$id" "$ref"
     DRIFT=$((DRIFT + 1))
     return
@@ -183,7 +191,7 @@ while IFS= read -r file; do
   case $kind in
     git)
       [[ -n $url && -n $ref ]] || die "module '$id' has incomplete git metadata"
-      check_git "$id" "$url" "$ref" "$version"
+      check_git "$id" "$url" "$ref" "$version" "$repo"
       ;;
     archive | zip)
       [[ -n $url && -n $version ]] || die "module '$id' has incomplete archive metadata"
